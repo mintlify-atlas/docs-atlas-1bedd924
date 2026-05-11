@@ -1,0 +1,111 @@
+---
+title: "Deploy Clima React App to a static host"
+description: "Deploy Clima React App's static build to Vercel, Netlify, or GitHub Pages for free, and learn how to manage the API key and Materialize CDN dependency."
+---
+
+Because `npm run build` produces a static site — only HTML, JavaScript, and CSS files — you can deploy Clima React App to any platform that serves static files. No server-side runtime is required. The three most common free options are Vercel, Netlify, and GitHub Pages.
+
+## Hosting platforms
+
+<Tabs>
+  <Tab title="Vercel">
+    Install the Vercel CLI and deploy in one command:
+
+    ```bash
+    npm install -g vercel
+    vercel --prod
+    ```
+
+    Vercel automatically detects Create React App projects and runs `npm run build` on its build servers. The contents of the `build/` directory are served from Vercel's global edge network. No additional configuration is needed.
+  </Tab>
+  <Tab title="Netlify">
+    **Option 1 — drag and drop**
+
+    Drag your local `build/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop). Netlify creates a live URL immediately.
+
+    **Option 2 — Netlify CLI**
+
+    ```bash
+    npm install -g netlify-cli
+    netlify deploy --prod --dir=build
+    ```
+
+    The `--dir=build` flag tells the CLI which folder to publish. Netlify serves those files from its CDN automatically.
+  </Tab>
+  <Tab title="GitHub Pages">
+    <Steps>
+      <Step title="Add a homepage field to package.json">
+        Replace `{username}` and `{repo-name}` with your GitHub username and repository name:
+
+        ```json
+        "homepage": "https://{username}.github.io/{repo-name}"
+        ```
+      </Step>
+      <Step title="Install gh-pages">
+        ```bash
+        npm install --save-dev gh-pages
+        ```
+      </Step>
+      <Step title="Add deploy scripts to package.json">
+        Add `predeploy` and `deploy` entries inside the `"scripts"` object:
+
+        ```json
+        "predeploy": "npm run build",
+        "deploy": "gh-pages -d build"
+        ```
+
+        `predeploy` runs automatically before `deploy`, so the `build/` directory is always up to date.
+      </Step>
+      <Step title="Deploy">
+        ```bash
+        npm run deploy
+        ```
+
+        This builds the app and pushes the `build/` contents to the `gh-pages` branch of your repository. GitHub Pages serves that branch at the URL you set in `homepage`.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Environment variables and the API key
+
+<Tip>
+  To avoid hardcoding the OpenWeatherMap API key in source code, Create React App supports `.env` files. Create a `.env` file in the project root with:
+
+  ```bash
+  REACT_APP_API_KEY=your_key_here
+  ```
+
+  Then reference it in `src/App.js` as `process.env.REACT_APP_API_KEY`. Variables must be prefixed with `REACT_APP_` to be included in the browser bundle.
+</Tip>
+
+<Warning>
+  Never commit `.env` files to version control. Add `.env` to your `.gitignore` and use your hosting platform's environment variable settings (Vercel dashboard, Netlify environment variables, or GitHub Actions secrets) to inject the key at build time.
+</Warning>
+
+## Materialize CSS CDN dependency
+
+The app's `public/index.html` loads Materialize CSS and its JavaScript from the Cloudflare CDN:
+
+```html
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+<!-- JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+```
+
+Ensure your deployed environment has outbound internet access to `cdnjs.cloudflare.com`. All three hosting platforms listed above (Vercel, Netlify, GitHub Pages) serve pages to browsers that fetch these assets directly, so no special configuration is needed in typical deployments.
+
+If you need to operate in an air-gapped or offline environment, install Materialize via npm and import it in your JavaScript instead of relying on the CDN:
+
+```bash
+npm install materialize-css
+```
+
+```jsx
+import 'materialize-css/dist/css/materialize.min.css';
+import M from 'materialize-css';
+```
+
+Then remove the CDN `<link>` and `<script>` tags from `public/index.html`.

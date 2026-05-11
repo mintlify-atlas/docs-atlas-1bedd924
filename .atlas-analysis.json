@@ -1,0 +1,46 @@
+{
+  "projectType": "frontend",
+  "projectName": "Clima React App",
+  "projectDescription": "A React-based weather application that queries the OpenWeatherMap API to display current temperature, maximum, and minimum temperatures for cities across multiple Spanish-speaking countries.",
+  "theme": "almond",
+  "primaryColor": "#232323",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "quickstart"]
+      },
+      {
+        "group": "Architecture",
+        "pages": ["architecture/overview", "architecture/components", "architecture/state-management"]
+      },
+      {
+        "group": "Configuration",
+        "pages": ["configuration/api-setup", "configuration/supported-countries"]
+      },
+      {
+        "group": "Deployment",
+        "pages": ["deployment/build", "deployment/hosting"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time weather data via OpenWeatherMap API",
+    "City and country search form with validation",
+    "Displays current, maximum, and minimum temperatures in Celsius",
+    "Supports multiple Spanish-speaking countries (US, MX, AR, CO, CR, ES, PE)",
+    "Responsive layout using Materialize CSS",
+    "Error handling for invalid city/country combinations",
+    "Built with React hooks (useState, useEffect)"
+  ],
+  "publicApiSurface": [
+    "App — root component managing global state (busqueda, consultar, resultado, error)",
+    "Header — navigation bar component accepting a titulo prop",
+    "Formulario — search form component accepting busqueda, setBusqueda, setConsultar props",
+    "Clima — weather results component accepting resultado prop",
+    "Error — error message component accepting mensaje prop",
+    "OpenWeatherMap API: GET /data/2.5/weather?q={ciudad},{pais}&appid={appId}"
+  ]
+}

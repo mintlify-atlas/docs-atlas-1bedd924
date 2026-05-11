@@ -1,0 +1,67 @@
+---
+title: "Build Clima React App for production"
+description: "Run npm run build to create an optimized production bundle. Learn what the build output contains and how to verify it before deploying."
+---
+
+Clima React App is bootstrapped with Create React App, which means the `build` script produces a fully static site — plain HTML, JavaScript, and CSS files — that you can host on any static file server or CDN without a Node.js runtime.
+
+## Available scripts
+
+The `package.json` defines four scripts:
+
+| Script | Command | Purpose |
+|--------|---------|---------|
+| `npm start` | `react-scripts start` | Development server on port 3000 with hot reload |
+| `npm run build` | `react-scripts build` | Production build output to the `build/` directory |
+| `npm test` | `react-scripts test` | Runs the test suite with Jest |
+| `npm run eject` | `react-scripts eject` | Ejects from Create React App (irreversible) |
+
+## Steps to create a production build
+
+<Steps>
+  <Step title="Replace the API key">
+    Open `src/App.js` and replace the hardcoded OpenWeatherMap API key with your own. See [API setup](/configuration/api-setup) for instructions on obtaining a key.
+  </Step>
+  <Step title="Run the build command">
+    <CodeGroup>
+
+    ```bash npm
+    npm run build
+    ```
+
+    ```bash yarn
+    yarn build
+    ```
+
+    ```bash pnpm
+    pnpm run build
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Inspect the build/ folder">
+    After the command completes, the `build/` directory contains:
+
+    - `index.html` — the app shell with injected script and style tags
+    - `static/js/` — minified JavaScript bundles with content-hash filenames (e.g., `main.a1b2c3d4.chunk.js`)
+    - `static/css/` — minified CSS bundles with content-hash filenames
+    - Public assets copied from the `public/` directory (favicon, manifest, logos)
+  </Step>
+</Steps>
+
+## What react-scripts build does
+
+Under the hood, `react-scripts build` runs Webpack in production mode:
+
+- **Bundles and minifies JavaScript** — all modules are combined and whitespace/comments are stripped
+- **Tree-shaking** — unused code is removed from the final bundle
+- **Content-hash filenames** — each output file gets a hash derived from its contents, enabling aggressive cache busting without invalidating unchanged files
+- **CSS extraction and minification** — styles are extracted into separate `.css` files and minified
+
+<Warning>
+  The `eject` script is a one-way operation. Once you run `npm run eject`, the Create React App configuration is copied into your project and cannot be undone. Only eject if you need direct control over the Webpack, Babel, or ESLint configuration.
+</Warning>
+
+<Note>
+  The `build/` directory is listed in `.gitignore` by default and should not be committed to version control. Deploy its contents to your host instead.
+</Note>

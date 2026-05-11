@@ -1,0 +1,49 @@
+---
+title: "Clima React App: Live weather lookup for seven countries"
+description: "A React 16 weather app that queries OpenWeatherMap and shows current, max, and min temperatures in Celsius for cities across seven countries."
+---
+
+Clima React App is a single-page React application that lets you look up the current weather for any city in seven Spanish-speaking countries. Enter a city name, choose a country, and the app fetches live data from the OpenWeatherMap API to display the current temperature alongside the day's high and low — all converted from Kelvin to Celsius.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Clone the repo, add your API key, and have the app running in under five minutes.
+  </Card>
+  <Card title="Architecture overview" icon="sitemap" href="/architecture/overview">
+    Understand how the four React components interact and how data flows through the app.
+  </Card>
+  <Card title="Component reference" icon="puzzle-piece" href="/architecture/components">
+    Explore the props, responsibilities, and PropTypes for every component.
+  </Card>
+  <Card title="API setup" icon="key" href="/configuration/api-setup">
+    Get an OpenWeatherMap API key and configure the app to use it.
+  </Card>
+</CardGroup>
+
+## What the app does
+
+Clima React App queries the OpenWeatherMap Current Weather endpoint with a city name and country code. The response is parsed to extract three temperature values — current, maximum, and minimum — which are displayed in a responsive two-column layout alongside a search form.
+
+<Steps>
+  <Step title="Enter a city">
+    Type any city name into the search field. The field accepts free-text input.
+  </Step>
+  <Step title="Select a country">
+    Choose one of the seven supported countries from the dropdown: US, MX, AR, CO, CR, ES, or PE.
+  </Step>
+  <Step title="Submit the form">
+    Click **Buscar Cllima** (the submit button label in the app). The app validates both fields are filled in, then calls the OpenWeatherMap API.
+  </Step>
+  <Step title="View the weather">
+    Current temperature, maximum, and minimum are displayed in Celsius on the right panel. If the city is not found, an error message appears instead.
+  </Step>
+</Steps>
+
+## Key features
+
+- **Live weather data** — Calls `api.openweathermap.org/data/2.5/weather` on every search
+- **Celsius conversion** — Automatically subtracts 273.15 K from all temperature values
+- **Form validation** — Prevents empty submissions and shows inline error messages
+- **Error handling** — Detects API `404` responses and surfaces a clear error message
+- **Responsive layout** — Uses Materialize CSS grid to stack on mobile and show side-by-side on larger screens
+- **React hooks** — State management via `useState` and side effects via `useEffect`

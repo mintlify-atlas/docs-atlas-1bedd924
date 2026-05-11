@@ -1,0 +1,74 @@
+---
+title: "Configure the OpenWeatherMap API key"
+description: "Sign up for a free OpenWeatherMap account, generate an API key, and replace the placeholder key in App.js to enable live weather data."
+---
+
+Clima React App fetches live weather data by calling the OpenWeatherMap Current Weather endpoint. Every request must include a valid API key via the `appid` query parameter. Without a working key, all queries will fail or be rejected by the API.
+
+The URL constructed in `src/App.js` looks like this:
+
+```js
+const url = `http://api.openweathermap.org/data/2.5/weather?q=${ciudad},${pais}&appid=${appId}`;
+```
+
+<Warning>
+  The repository contains a hardcoded demo API key (`0ce99c97e4fe1a22354d272a43c40232`). This key may be rate-limited or revoked at any time. Always replace it with your own key before running the app in any non-trivial environment.
+</Warning>
+
+## Get and configure an API key
+
+<Steps>
+  <Step title="Create a free account">
+    Go to [openweathermap.org](https://openweathermap.org) and sign up for a free account.
+  </Step>
+  <Step title="Navigate to API Keys">
+    After logging in, open your account dashboard and select the **API Keys** tab.
+  </Step>
+  <Step title="Copy or generate a key">
+    Copy the default key or click **Generate** to create a new one. The free tier supports 60 calls per minute.
+  </Step>
+  <Step title="Replace the key in App.js">
+    Open `src/App.js` and substitute the placeholder value for `appId`:
+
+    ```jsx src/App.js
+    const appId = 'YOUR_API_KEY_HERE'; // Replace with your key
+    const url = `http://api.openweathermap.org/data/2.5/weather?q=${ciudad},${pais}&appid=${appId}`;
+    ```
+  </Step>
+</Steps>
+
+## Request parameters
+
+<ParamField query="q" type="string" required>
+  City and country code in `{city},{countryCode}` format — for example, `Madrid,ES` or `Buenos Aires,AR`.
+</ParamField>
+
+<ParamField query="appid" type="string" required>
+  Your OpenWeatherMap API key. Obtain one from your account dashboard at openweathermap.org.
+</ParamField>
+
+## Response fields used by the app
+
+<ResponseField name="name" type="string">
+  City name returned by the API.
+</ResponseField>
+
+<ResponseField name="main.temp" type="number">
+  Current temperature in Kelvin.
+</ResponseField>
+
+<ResponseField name="main.temp_max" type="number">
+  Maximum temperature in Kelvin for the current conditions.
+</ResponseField>
+
+<ResponseField name="main.temp_min" type="number">
+  Minimum temperature in Kelvin for the current conditions.
+</ResponseField>
+
+<ResponseField name="cod" type="string | number">
+  Status code from the API. A value of `'404'` means the city was not found; the app uses this to display an error message instead of weather data.
+</ResponseField>
+
+<Note>
+  The free tier of OpenWeatherMap allows up to 60 API calls per minute and 1,000,000 calls per month. For most development and personal use, these limits are sufficient without upgrading to a paid plan.
+</Note>
